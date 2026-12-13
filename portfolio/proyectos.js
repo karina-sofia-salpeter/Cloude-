@@ -171,14 +171,10 @@ window.PROYECTOS_MEDIA = {
     { src: "media/tabano/video-8.mp4", poster: "media/tabano/video-8.jpg" },
     { src: "media/tabano/video-9.mp4", poster: "media/tabano/video-9.jpg" },
   ],
-  rocha: [
-  ],
   distribuidora: [
     { src: "media/icano/spot.mp4", poster: "media/icano/spot.jpg" },
     "media/icano/flyer-felpita.jpg",
     "media/icano/flyer-crush.jpg",
-  ],
-  filmmaker: [
   ],
 };
 
