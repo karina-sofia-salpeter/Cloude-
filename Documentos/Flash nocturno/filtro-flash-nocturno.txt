@@ -2,12 +2,12 @@
 colorchannelmixer=rr=0.76:rg=0.04:gg=1.06:gr=0.03:bb=1.0,
 selectivecolor=yellows='0 0.18 0 0':greens='0.1 0.15 0 0',
 colorbalance=rs=-0.05:gs=0.03:bs=0.03:rh=0.02:gh=-0.02:bh=0.0,
-curves=master='0/0 0.12/0.02 0.34/0.21 0.62/0.63 0.86/0.9 1/1',
-eq=contrast=1.05:saturation=0.95,format=gbrp,
+curves=master='0/0.035 0.12/0.08 0.34/0.27 0.62/0.63 0.86/0.88 1/0.99',
+eq=contrast=0.97:saturation=0.95,format=gbrp,
 split[a][b];
 [b]geq=r='255*exp(-(pow((X-W*0.52)/(W*0.30),2)+pow((Y-H*0.58)/(H*0.32),2)))':g='255*exp(-(pow((X-W*0.52)/(W*0.30),2)+pow((Y-H*0.58)/(H*0.32),2)))':b='255*exp(-(pow((X-W*0.52)/(W*0.30),2)+pow((Y-H*0.58)/(H*0.32),2)))'[m];
 [a][m]blend=all_expr='min(255\,A*(1+0.55*B/255))',
-vignette=angle=PI/4.5:mode=forward,
+vignette=angle=PI/6:mode=forward,
 unsharp=5:5:0.8:5:5:0,
 noise=alls=6:allf=t,
 format=yuv420p[out]
