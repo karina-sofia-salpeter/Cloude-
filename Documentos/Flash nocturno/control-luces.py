@@ -1,7 +1,9 @@
 # Contiene las luces de los carteles: quita el resplandor que se desparrama y comprime las luces altas.
 # Lee cuadros RGB24 1080x1920 por stdin y los escribe por stdout.
 import sys, numpy as np, cv2
-W, H = 1080, 1920
+import os
+W, H = int(os.environ.get('W', 1080)), int(os.environ.get('H', 1920))
+ESC = W / 1080.0
 K_GLOW = float(sys.argv[1]) if len(sys.argv) > 1 else 0.85
 KNEE = float(sys.argv[2]) if len(sys.argv) > 2 else 0.68
 def proc(img):
@@ -10,7 +12,7 @@ def proc(img):
     fuente = np.clip((Y - 0.72) / 0.22, 0, 1)
     # resplandor: luz de las fuentes desparramada (dos radios), calculado en chico para que sea rápido
     sm = cv2.resize(f * fuente[..., None], (W // 4, H // 4), interpolation=cv2.INTER_AREA)
-    g = 0.3 * cv2.GaussianBlur(sm, (0, 0), 9) + 0.35 * cv2.GaussianBlur(sm, (0, 0), 30) + 0.35 * cv2.GaussianBlur(sm, (0, 0), 75)
+    g = 0.3 * cv2.GaussianBlur(sm, (0, 0), 9 * ESC) + 0.35 * cv2.GaussianBlur(sm, (0, 0), 30 * ESC) + 0.35 * cv2.GaussianBlur(sm, (0, 0), 75 * ESC)
     g = cv2.resize(g, (W, H), interpolation=cv2.INTER_LINEAR)
     lejos = (1 - fuente)[..., None]
     out = f - K_GLOW * g * lejos * 1.6
